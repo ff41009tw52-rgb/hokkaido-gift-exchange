@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#851f30">
+<meta name="description" content="交換禮物抽籤：不會抽到自己、可設定避開對象，每個人獲得一份禮物。">
+<title>北海道蠢照與學業交流-交換禮物</title>
+<link rel="stylesheet" href="style.css">
+<script src="matching.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><span class="brand-gift" aria-hidden="true"><i></i><b></b></span><span>北海道蠢照與學業交流-交換禮物</span></div>
+    <button class="plain reset" id="reset">重新設定</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="star">✧</span> HAPPY GIFT EXCHANGE</div>
+      <h1>北海道蠢照與學業交流<span>-</span><br>交換禮物</h1>
+      <p>每人抽一份，人人有禮物。<br class="hero-break">不抽到自己，也可以自由設定避開對象。</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit"></div><div class="orb orb-1"></div><div class="orb orb-2"></div>
+      <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✧</div>
+      <div class="gift gift-small"><div class="bow"></div><div class="lid"></div><div class="gift-body"></div></div>
+      <div class="gift gift-big"><div class="bow"></div><div class="lid"></div><div class="gift-body"></div></div>
+      <div class="gift gift-mid"><div class="bow"></div><div class="lid"></div><div class="gift-body"></div></div>
+    </div>
+  </section>
+  <div class="workspace">
+    <div class="setup">
+      <section class="panel">
+        <div class="panel-title"><span class="step">1</span><div><h2>參加者名單</h2><p>輸入每位參加者的名字</p></div><span class="count" id="participantCount">0 人</span></div>
+        <label for="names">每行一個名字，或用逗號分隔</label>
+        <textarea id="names" rows="5" placeholder="請輸入參加者姓名"></textarea>
+        <div class="input-footer"><span id="namesHint" class="hint">至少需要 2 位參加者。</span><button class="button small secondary" id="applyNames">更新名單</button></div>
+        <div id="nameChips" class="chips"></div>
+        <div class="preset-area">
+          <div class="preset-header"><div><h3>內建名單</h3><p>點選姓名加入或移除，也可以全部加入。</p></div><button type="button" class="button small secondary" id="addAllPreset">全部加入</button></div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title"><span class="step">2</span><div><h2>指定避開對象</h2><p>不想讓某人抽到另一位的禮物，就新增限制。</p></div><span class="count" id="ruleCount">0 組</span></div>
+        <div class="rule-form">
+          <div class="field"><label for="giver">抽籤者</label><select id="giver" aria-label="抽籤者"><option value="">請選擇</option></select></div>
+          <div class="rule-word">不能抽到</div>
+          <div class="field"><label for="receiver">禮物提供者</label><select id="receiver" aria-label="禁止抽到的禮物提供者"><option value="">請選擇</option></select></div>
+        </div>
+        <button class="button secondary full" id="addRule">＋ 新增限制</button>
+        <div class="rules" id="rules"><div class="empty-rules">尚未設定額外限制。每個人已自動避開自己的禮物。</div></div>
+      </section>
+    </div>
+    <section class="panel draw-panel">
+      <div class="panel-title"><span class="step">3</span><div><h2>開始抽籤</h2><p>所有人各抽到一份不同的禮物。</p></div></div>
+      <div class="draw-summary">
+        <div><span>參加人數</span><strong id="summaryCount">0</strong></div>
+        <div class="summary-divider"></div>
+        <div><span>額外限制</span><strong id="summaryRules">0</strong></div>
+      </div>
+      <div class="draw-ready" id="drawReady">
+        <div class="gift-circle" aria-hidden="true"><div class="mini-gift"><div class="bow"></div><div class="lid"></div><div class="gift-body"></div></div><span class="tiny-star">✦</span></div>
+        <h3 id="readyTitle">準備好交換驚喜了嗎？</h3>
+        <p id="readyText">先完成參加者名單，就可以開始抽籤。</p>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <button class="button primary full draw-button" id="draw" disabled>開始隨機抽籤</button>
+      <div class="safety"><span class="check">✓</span> 不抽到自己 <span class="check">✓</span> 不重複 <span class="check">✓</span> 遵守所有限制</div>
+      <div id="results" hidden>
+        <div class="section-line"></div>
+        <div class="result-top"><div><h3>你的驚喜在這裡！</h3><p>輪流點選自己的名字揭曉結果。</p></div><span class="count" id="viewCount">0 / 0</span></div>
+        <div id="resultGrid" class="result-grid"></div>
+        <button class="button quiet full" id="showAll">主辦人查看全部結果</button>
+      </div>
+    </section>
+  </div>
+  <footer>你的名單、限制與抽籤結果只保存在目前瀏覽器。</footer>
+</main>
+<dialog id="dialog">
+  <div class="dialog-inner">
+    <button class="close" id="closeDialog" aria-label="關閉">×</button>
+    <div id="dialogBody"></div>
+    <button class="button primary full" id="dialogDone">完成，關閉</button>
+  </div>
+</dialog>
+<div id="celebration" aria-hidden="true"></div>
+</body>
+</html>
